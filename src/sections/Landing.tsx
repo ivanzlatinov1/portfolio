@@ -7,100 +7,92 @@ import {
     faShieldHalved,
 } from '@fortawesome/free-solid-svg-icons'
 import Logo from '../components/Logo'
-import info from '../assets/information'
+import { links, profile } from '../content/profile'
 
-const Landing = () => {
-    return (
-        <section
-            className="w-full h-full flex flex-col px-6 sm:px-12 md:px-[15%] lg:px-[20%] pt-16 gap-5 lg:gap-0"
-            id="about"
-        >
-            <div className="landing mx-auto w-full 2xl:w-[70%] flex flex-col md:flex-row items-center justify-center gap-6 lg:justify-start lg:gap-10">
-                <div className="hidden md:flex items-center justify-center flex-none mt-5">
-                    <Logo />
-                </div>
-                <div className="flex flex-col items-center">
-                    <h1
-                        className="text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight"
-                        style={{
-                            textShadow:
-                                '0 0 30px rgba(59,130,246,0.6), 0 0 60px rgba(59,130,246,0.3)',
-                        }}
-                    >
-                        Ivan Zlatinov
-                    </h1>
+const external = { target: '_blank', rel: 'noopener noreferrer' }
 
-                    <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-3 text-sm sm:text-md text-cyan-300">
-                        <span>Application Security Engineer</span>
-                        <span className="text-gray-400">&</span>
-                        <span>Full-Stack Developer</span>
+const profiles = [
+    { icon: faLinkedinIn, label: 'LinkedIn', href: links.linkedin },
+    { icon: faGithub, label: 'GitHub', href: links.github },
+    {
+        icon: faShieldHalved,
+        label: 'Cybersecurity portfolio',
+        href: links.security,
+    },
+]
+
+const Landing = () => (
+    <section
+        id="about"
+        aria-labelledby="name"
+        className="wrap pt-24 pb-10 md:pt-32 md:pb-14"
+    >
+        <div className="flex flex-col items-start gap-7 sm:flex-row sm:items-center sm:gap-9">
+            <Logo />
+            <div>
+                <h1
+                    id="name"
+                    className="text-[clamp(2.125rem,1.2rem+4.2vw,3.75rem)] leading-[1.05] font-extrabold tracking-[-0.04em]"
+                >
+                    {profile.name}
+                </h1>
+                <p className="mt-3 font-mono text-base leading-snug text-accent sm:text-lg">
+                    {profile.role}
+                </p>
+            </div>
+        </div>
+
+        <div className="mt-10 grid gap-x-14 gap-y-8 md:grid-cols-[1fr_16rem] lg:gap-x-20">
+            <div className="max-w-[62ch] space-y-4 text-lg">
+                {profile.intro.map((paragraph) => (
+                    <p key={paragraph}>{paragraph}</p>
+                ))}
+            </div>
+
+            <dl className="border-t border-line pt-6 max-md:order-last sm:grid sm:grid-cols-[6.5rem_1fr] sm:gap-y-2.5 md:max-w-[66ch]">
+                {profile.facts.map(({ label, value, now }) => (
+                    <div key={label} className="max-sm:mb-3 sm:contents">
+                        <dt className="font-mono text-[0.9375rem] leading-[1.8] text-soft">
+                            {label}
+                        </dt>
+                        <dd className={now ? 'now' : undefined}>{value}</dd>
                     </div>
-                </div>
-            </div>
+                ))}
+            </dl>
 
-            <div className="flex flex-col md:flex-row gap-8 md:gap-12 items-start md:items-center mt-5 lg:mt-5 xl:mt-0">
-                <div className="flex flex-col gap-5 flex-1">
-                    <p className="text-sm sm:text-base text-start leading-relaxed text-gray-300">
-                        {info.landing_1}
-                    </p>
-                    <p className="text-sm sm:text-base text-start leading-relaxed text-gray-300">
-                        {info.landing_2}
-                    </p>
-                </div>
-
-                <div className="flex flex-col gap-3 w-full md:w-56 md:shrink-0">
-                    <button
-                        className="flex items-center cursor-pointer justify-center gap-2 bg-blue-600 hover:bg-blue-500 text-white font-bold py-3 px-4 rounded-lg transition-colors text-sm sm:text-base"
-                        onClick={() =>
-                            document
-                                .getElementById('chat')
-                                ?.scrollIntoView({ behavior: 'smooth' })
-                        }
-                    >
-                        <FontAwesomeIcon icon={faCommentDots} /> Talk to my AI
-                    </button>
-                    <a
-                        href="mailto:ivanzlatinov006@gmail.com"
-                        className="flex items-center justify-center gap-2 border border-gray-600 hover:border-blue-500 text-gray-300 hover:text-white py-3 px-4 rounded-lg transition-all hover:shadow-[0_0_12px_rgba(59,130,246,0.6)] text-sm sm:text-base"
-                    >
-                        <FontAwesomeIcon icon={faEnvelope} /> Email
-                    </a>
-                    <a
-                        href="https://www.linkedin.com/in/ivanzlatinov1"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-2 border border-gray-600 hover:border-blue-500 text-gray-300 hover:text-white py-3 px-4 rounded-lg transition-all hover:shadow-[0_0_12px_rgba(59,130,246,0.6)] text-sm sm:text-base"
-                    >
-                        <FontAwesomeIcon icon={faLinkedinIn} /> LinkedIn
-                    </a>
-                    <a
-                        href="https://github.com/ivanzlatinov1"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-2 border border-gray-600 hover:border-blue-500 text-gray-300 hover:text-white py-3 px-4 rounded-lg transition-all hover:shadow-[0_0_12px_rgba(59,130,246,0.6)] text-sm sm:text-base"
-                    >
-                        <FontAwesomeIcon icon={faGithub} /> GitHub
-                    </a>
-                    <a
-                        href="https://github.com/ivanzlatinov1/cybersecurity-portfolio"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="flex items-center justify-center gap-2 border border-gray-600 hover:border-blue-500 text-gray-300 hover:text-white py-3 px-4 rounded-lg transition-all hover:shadow-[0_0_12px_rgba(59,130,246,0.6)] text-sm sm:text-base"
-                    >
-                        <FontAwesomeIcon icon={faShieldHalved} /> Cybersecurity
-                        Portfolio
-                    </a>
-                    <a
-                        href="https://github.com/ivanzlatinov1/portfolio/releases/download/v1/IvanZlatinovCV.pdf"
-                        download="Ivan_Zlatinov_CV.pdf"
-                        className="flex items-center justify-center gap-2 border border-gray-600 hover:border-blue-500 text-gray-300 hover:text-white py-3 px-4 rounded-lg transition-all hover:shadow-[0_0_12px_rgba(59,130,246,0.6)] text-sm sm:text-base"
-                    >
-                        <FontAwesomeIcon icon={faDownload} /> Download my CV
-                    </a>
-                </div>
+            <div className="flex flex-col gap-3 md:col-start-2 md:row-span-2 md:row-start-1">
+                <a href="#chat" className="button button-primary">
+                    <FontAwesomeIcon icon={faCommentDots} /> Ask about my work
+                </a>
+                <a href={links.cv} className="button">
+                    <FontAwesomeIcon icon={faDownload} /> Download my CV
+                </a>
+                <a href={`mailto:${links.email}`} className="button">
+                    <FontAwesomeIcon icon={faEnvelope} /> Email me
+                </a>
+                <ul className="mt-2 border-t border-line pt-2">
+                    {profiles.map(({ icon, label, href }) => (
+                        <li key={label}>
+                            <a
+                                href={href}
+                                {...external}
+                                className="group flex min-h-11 items-center gap-3 text-soft hover:text-ink"
+                            >
+                                <FontAwesomeIcon
+                                    icon={icon}
+                                    fixedWidth
+                                    className="text-accent"
+                                />
+                                <span className="group-hover:underline group-hover:underline-offset-4">
+                                    {label}
+                                </span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
             </div>
-        </section>
-    )
-}
+        </div>
+    </section>
+)
 
 export default Landing

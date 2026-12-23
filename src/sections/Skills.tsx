@@ -1,127 +1,44 @@
 import SectionHeader from '../components/SectionHeader'
 import Skill from '../components/Skill'
+import { skillGroups } from '../content/skills'
 import {
-    faShieldHalved,
-    faCode,
-    faServer,
-    faDatabase,
     faCloud,
+    faCode,
+    faDatabase,
     faNetworkWired,
-    faTerminal,
-    faLock,
+    faRobot,
+    faServer,
+    faShieldHalved,
+    faVial,
 } from '@fortawesome/free-solid-svg-icons'
 
-const skills = [
-    {
-        icon: faShieldHalved,
-        name: 'Application Security',
-        tags: [
-            'OWASP',
-            'Log Analysis',
-            'Incident Response',
-            'Threat Detection',
-        ],
-        color: '#f472b6',
-    },
-    {
-        icon: faCode,
-        name: 'Full-Stack Development',
-        tags: [
-            '.NET',
-            'Python',
-            'React',
-            'TypeScript',
-            'HTML & CSS',
-            'Tailwind',
-            'Bootstrap',
-        ],
-        color: '#60a5fa',
-    },
-    {
-        icon: faServer,
-        name: 'Backend Engineering',
-        tags: [
-            'C#',
-            'ASP.NET',
-            'EF Core',
-            'Clean Architecture',
-            'Domain-Driven Design',
-        ],
-        color: '#818cf8',
-    },
-    {
-        icon: faDatabase,
-        name: 'Databases',
-        tags: [
-            'MSSQL',
-            'MySQL',
-            'PostgreSQL',
-            'Object-Relational Mappers',
-            'SQLite',
-            'Query Optimization',
-        ],
-        color: '#34d399',
-    },
-    {
-        icon: faCloud,
-        name: 'Cloud & DevOps',
-        tags: [
-            'CI/CD',
-            'Docker',
-            'GitHub Actions',
-            'Jenkins',
-            'Terraform',
-            'Azure',
-        ],
-        color: '#38bdf8',
-    },
-    {
-        icon: faNetworkWired,
-        name: 'Networking',
-        tags: [
-            'TCP/IP',
-            'OSI Model',
-            'DNS',
-            'Wireshark',
-            'tcpdump',
-            'SIEM tools',
-            'Subnetting',
-        ],
-        color: '#fb923c',
-    },
-    {
-        icon: faTerminal,
-        name: 'Linux & Scripting',
-        tags: ['Bash', 'Ubuntu', 'CLI Tools', 'System Administration'],
-        color: '#a3e635',
-    },
-    {
-        icon: faLock,
-        name: 'Secure Architecture',
-        tags: ['Auth/AuthZ', 'Input Validation', 'Encryption', 'Hardening'],
-        color: '#e879f9',
-    },
-]
-
-const Skills = () => {
-    return (
-        <section
-            className="w-full h-full flex flex-col justify-center py-12"
-            id="skills"
-        >
-            <SectionHeader
-                title="Skills"
-                description="The technical skills and expertise I've acquired through continuous learning and hands-on experience across various projects"
-            />
-            <div className="w-full px-6 sm:px-[10%] lg:px-[20%] py-10">
-                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-                    {skills.map((skill) => (
-                        <Skill key={skill.name} {...skill} />
-                    ))}
-                </div>
-            </div>
-        </section>
-    )
+const icons: Record<string, typeof faCode> = {
+    ai: faRobot,
+    backend: faServer,
+    frontend: faCode,
+    data: faDatabase,
+    cloud: faCloud,
+    testing: faVial,
+    security: faShieldHalved,
+    network: faNetworkWired,
 }
+
+const Skills = () => (
+    <section id="skills" aria-labelledby="skills-title" className="section">
+        <div className="wrap">
+            <SectionHeader id="skills-title" title="Skills" />
+            <p className="-mt-4 mb-8 max-w-[72ch] text-soft md:-mt-6 md:mb-10">
+                A <span className="now ml-1 text-ink">lit skill</span> is part
+                of my current work at Denshi. The rest come from earlier roles,
+                my own projects and my studies.
+            </p>
+            <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+                {skillGroups.map((group) => (
+                    <Skill key={group.id} icon={icons[group.id]} {...group} />
+                ))}
+            </ul>
+        </div>
+    </section>
+)
 
 export default Skills

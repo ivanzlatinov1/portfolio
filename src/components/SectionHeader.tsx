@@ -1,50 +1,33 @@
 interface SectionHeaderProps {
     title: string
     description?: string | null
+    id?: string
 }
 
-const SectionHeader = ({ title, description = null }: SectionHeaderProps) => {
-    return (
-        <div className="flex flex-col items-center gap-2">
-            <div className="flex items-center w-full">
-                <div
-                    className="flex-1 h-px"
-                    style={{
-                        background:
-                            'linear-gradient(to right, transparent, rgba(99,120,180,0.25))',
-                    }}
-                />
-                <div className="flex items-center gap-2.5 px-5">
-                    <span
-                        className="font-mono text-lg leading-none"
-                        style={{
-                            color: 'rgba(99,120,180,0.5)',
-                            letterSpacing: '-1px',
-                        }}
-                    >
-                        //
-                    </span>
-                    <h2 className="font-mono font-extrabold text-blue-400 uppercase tracking-[3px] text-sm">
-                        {title}
-                    </h2>
-                </div>
-                <div
-                    className="flex-1 h-px"
-                    style={{
-                        background:
-                            'linear-gradient(to left, transparent, rgba(99,120,180,0.25))',
-                    }}
-                />
-            </div>
-
-            <p
-                className="font-mono uppercase tracking-[1.5px] text-[10px] sm:text-xs md:text-sm px-4 sm:px-6"
-                style={{ color: 'rgba(148,163,184,0.75)' }}
+const SectionHeader = ({
+    title,
+    description = null,
+    id,
+}: SectionHeaderProps) => (
+    <div className="mb-8 md:mb-10">
+        <div className="flex items-center gap-4">
+            <h2
+                id={id}
+                className="text-[clamp(1.25rem,5.4vw,1.75rem)] leading-tight font-bold tracking-tight"
             >
+                <span aria-hidden="true" className="text-accent">
+                    //{' '}
+                </span>
+                {title}
+            </h2>
+            <div className="h-px flex-1 bg-line" />
+        </div>
+        {description && (
+            <p className="mt-3 max-w-[72ch] text-left text-soft">
                 {description}
             </p>
-        </div>
-    )
-}
+        )}
+    </div>
+)
 
 export default SectionHeader

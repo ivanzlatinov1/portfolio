@@ -1,28 +1,20 @@
-import info from '../assets/information'
-import profileImg from '@/assets/profile.png'
+import { profile } from '../content/profile'
+import portrait from '@/assets/portrait.webp'
 
-const Logo = () => {
-    return (
-        <div className="relative w-32 h-32 group hidden md:block">
-            <div className="absolute inset-0 rounded-full bg-linear-to-br from-cyan-400 to-cyan-600 opacity-20 blur-md scale-110" />
-            <img
-                src={profileImg}
-                className="relative w-full h-full rounded-full object-cover border-2 border-blue-500/40 shadow-lg"
-            />
-            <div
-                className="
-                absolute font-mono bottom-0 left-1/2 -translate-x-1/2
-                bg-blue-600 text-white
-                text-[10px] font-bold tracking-widest uppercase
-                px-3 py-1 rounded-full
-                shadow-md shadow-blue-900/30
-                whitespace-nowrap
-            "
-            >
-                {info.status}
-            </div>
-        </div>
-    )
-}
+const Logo = () => (
+    <div className="relative size-34 shrink-0 sm:size-36">
+        <img
+            src={portrait}
+            alt="Ivan Zlatinov"
+            width={336}
+            height={336}
+            fetchPriority="high"
+            className="size-full rounded-full border-2 border-edge object-cover"
+        />
+        <p className="now absolute -bottom-2 left-1/2 flex -translate-x-1/2 items-center rounded-full border border-city/50 bg-night px-3 py-1 text-sm leading-tight font-semibold whitespace-nowrap text-city">
+            {profile.status}
+        </p>
+    </div>
+)
 
 export default Logo

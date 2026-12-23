@@ -1,148 +1,112 @@
-'use client'
-
-import { useEffect, useState } from 'react'
-
-const NAV_LINKS = [
-    { label: 'About', href: '#about' },
-    { label: 'Chat', href: '#chat' },
-    { label: 'Career', href: '#career' },
-    { label: 'Metrics', href: '#metrics' },
-    { label: 'Approach', href: '#approach' },
-    { label: 'Skills', href: '#skills' },
-]
+import { useEffect, useRef, useState } from 'react'
+import { profile, sections } from '../content/profile'
 
 const Header = () => {
-    const [progress, setProgress] = useState(0)
-    const [active, setActive] = useState('about')
+    const progress = useRef<HTMLDivElement>(null)
+    const [active, setActive] = useState(sections[0].id)
     const [menuOpen, setMenuOpen] = useState(false)
-    const [scrolled, setScrolled] = useState(false)
 
+    // The page renders after load, so a shared link such as /#career needs a nudge.
     useEffect(() => {
-        window.history.scrollRestoration = 'manual'
-        window.scrollTo(0, 0)
+        const id = window.location.hash.slice(1)
+        if (id) document.getElementById(id)?.scrollIntoView()
     }, [])
 
     useEffect(() => {
         const onScroll = () => {
-            const scrollTop = window.scrollY
-            const docHeight = document.body.scrollHeight - window.innerHeight
-            setProgress(docHeight > 0 ? (scrollTop / docHeight) * 100 : 0)
-            setScrolled(scrollTop > 10)
+            const { scrollHeight } = document.documentElement
+            const range = scrollHeight - window.innerHeight
+            const ratio = range > 0 ? window.scrollY / range : 0
+            progress.current?.style.setProperty('scale', `${ratio} 1`)
 
-            for (const { href } of [...NAV_LINKS].reverse()) {
-                const el = document.querySelector(href)
-                if (el && el.getBoundingClientRect().top <= 120) {
-                    setActive(href.slice(1))
-                    break
-                }
-            }
+            const isAtEnd = ratio > 0.995
+            const current = sections.findLast(({ id }) => {
+                const top = document
+                    .getElementById(id)
+                    ?.getBoundingClientRect().top
+                return top !== undefined && (isAtEnd || top <= 140)
+            })
+            setActive(current?.id ?? sections[0].id)
         }
+        onScroll()
         window.addEventListener('scroll', onScroll, { passive: true })
         return () => window.removeEventListener('scroll', onScroll)
     }, [])
 
-    const scrollTo = (href: string) => {
-        setActive(href.slice(1))
-        document.querySelector(href)?.scrollIntoView({ behavior: 'smooth' })
-        setMenuOpen(false)
-    }
+    useEffect(() => {
+        if (!menuOpen) return
+        const onKeyDown = (e: KeyboardEvent) =>
+            e.key === 'Escape' && setMenuOpen(false)
+        window.addEventListener('keydown', onKeyDown)
+        return () => window.removeEventListener('keydown', onKeyDown)
+    }, [menuOpen])
+
+    const navLinks = sections.map(({ id, label }) => (
+        <li key={id}>
+            <a
+                href={`#${id}`}
+                aria-current={active === id ? 'true' : undefined}
+                onClick={() => setMenuOpen(false)}
+                className={`flex min-h-11 items-center font-mono text-[0.9375rem] transition-colors duration-150 md:px-1 ${
+                    active === id
+                        ? 'font-bold text-accent'
+                        : 'font-medium text-soft hover:text-ink'
+                }`}
+            >
+                {label}
+            </a>
+        </li>
+    ))
 
     return (
-        <header
-            className="fixed top-0 left-0 right-0 transition-all duration-300 z-1000"
-            style={{
-                background: scrolled
-                    ? 'rgba(10,22,40,0.92)'
-                    : 'rgba(10,22,40,0.75)',
-                backdropFilter: 'blur(12px)',
-                borderBottom: scrolled
-                    ? '0.5px solid rgba(99,120,180,0.15)'
-                    : '0.5px solid transparent',
-            }}
-        >
-            <div className="flex items-center justify-between md:justify-center px-6 h-13 max-w-6xl mx-auto">
-                {' '}
-                <nav className="hidden md:flex items-center gap-7">
-                    {NAV_LINKS.map(({ label, href }) => (
-                        <button
-                            key={href}
-                            onClick={() => scrollTo(href)}
-                            className="text-[15px] cursor-pointer uppercase tracking-[2px] font-bold transition-colors duration-150"
-                            style={{
-                                color:
-                                    active === href.slice(1)
-                                        ? '#3b82f6'
-                                        : 'rgba(148,163,184,0.55)',
-                            }}
-                        >
-                            {label}
-                        </button>
-                    ))}
-                </nav>
-                <button
-                    className="md:hidden flex flex-col gap-1.25 p-1"
-                    onClick={() => setMenuOpen((o) => !o)}
-                    aria-label="Toggle menu"
+        <header className="fixed inset-x-0 top-0 z-50 border-b border-line/70 bg-night">
+            <div className="wrap flex h-14 items-center justify-between md:justify-center">
+                <a
+                    href="#about"
+                    className="font-mono font-bold md:hidden"
+                    onClick={() => setMenuOpen(false)}
                 >
-                    <span
-                        className="block w-5 h-px transition-all duration-200"
-                        style={{
-                            background: 'rgba(148,163,184,0.6)',
-                            transform: menuOpen
-                                ? 'rotate(45deg) translate(4px,4px)'
-                                : 'none',
-                        }}
-                    />
-                    <span
-                        className="block w-5 h-px transition-all duration-200"
-                        style={{
-                            background: 'rgba(148,163,184,0.6)',
-                            opacity: menuOpen ? 0 : 1,
-                        }}
-                    />
-                    <span
-                        className="block w-5 h-px transition-all duration-200"
-                        style={{
-                            background: 'rgba(148,163,184,0.6)',
-                            transform: menuOpen
-                                ? 'rotate(-45deg) translate(4px,-4px)'
-                                : 'none',
-                        }}
-                    />
+                    {profile.name}
+                </a>
+
+                <nav aria-label="Main" className="hidden md:block">
+                    <ul className="flex gap-8">{navLinks}</ul>
+                </nav>
+
+                <button
+                    type="button"
+                    className="-mr-3 flex size-11 flex-col items-center justify-center gap-1.5 md:hidden"
+                    onClick={() => setMenuOpen((open) => !open)}
+                    aria-label="Menu"
+                    aria-expanded={menuOpen}
+                    aria-controls="mobile-menu"
+                >
+                    {[
+                        'translate-y-2 rotate-45',
+                        'opacity-0',
+                        '-translate-y-2 -rotate-45',
+                    ].map((whenOpen) => (
+                        <span
+                            key={whenOpen}
+                            className={`block h-0.5 w-6 bg-ink transition duration-200 ${menuOpen ? whenOpen : ''}`}
+                        />
+                    ))}
                 </button>
             </div>
 
-            <div
-                className="md:hidden overflow-hidden transition-all duration-300"
-                style={{ maxHeight: menuOpen ? '300px' : '0' }}
+            <nav
+                id="mobile-menu"
+                aria-label="Main"
+                hidden={!menuOpen}
+                className="border-t border-line md:hidden"
             >
-                <div
-                    className="flex flex-col px-6 pb-4 pt-2 gap-1"
-                    style={{ borderTop: '0.5px solid rgba(99,120,180,0.15)' }}
-                >
-                    {NAV_LINKS.map(({ label, href }) => (
-                        <button
-                            key={href}
-                            onClick={() => scrollTo(href)}
-                            className="text-left text-[11px] uppercase tracking-[2px] py-2.5 transition-colors duration-200"
-                            style={{
-                                color:
-                                    active === href.slice(1)
-                                        ? '#3b82f6'
-                                        : 'rgba(148,163,184,0.55)',
-                            }}
-                        >
-                            {label}
-                        </button>
-                    ))}
-                </div>
-            </div>
+                <ul className="wrap py-2">{navLinks}</ul>
+            </nav>
+
             <div
-                className="h-0.5 transition-all duration-100"
-                style={{
-                    width: `${progress}%`,
-                    background: 'linear-gradient(90deg, #3b82f6, #60a5fa)',
-                }}
+                ref={progress}
+                className="absolute inset-x-0 -bottom-px h-0.5 origin-left bg-accent"
+                style={{ scale: '0 1' }}
             />
         </header>
     )

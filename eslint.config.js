@@ -7,7 +7,7 @@ import { defineConfig, globalIgnores } from 'eslint/config'
 import eslintPluginPrettierRecommended from 'eslint-plugin-prettier/recommended'
 
 export default defineConfig([
-    globalIgnores(['dist']),
+    globalIgnores(['dist', 'groq-worker']),
     {
         files: ['**/*.{ts,tsx}'],
         extends: [
@@ -15,10 +15,10 @@ export default defineConfig([
             tseslint.configs.recommended,
             reactHooks.configs.flat.recommended,
             reactRefresh.configs.vite,
+            eslintPluginPrettierRecommended,
         ],
         languageOptions: {
             globals: globals.browser,
         },
-        eslintPluginPrettierRecommended,
     },
 ])

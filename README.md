@@ -1,6 +1,6 @@
 # 👨‍💻 Ivan Zlatinov | Portfolio
 
-A personal portfolio website, showcasing my work as an Application Security Engineer and Full-Stack Developer
+My personal portfolio: a full-stack developer building AI assistants with .NET, React and Azure, with a security-first mindset
 
 **Live site:** *[ivanzlatinov1.github.io/portfolio](https://ivanzlatinov1.github.io/portfolio/)*
 
@@ -10,12 +10,12 @@ A personal portfolio website, showcasing my work as an Application Security Engi
 
 | Section | Description |
 |---|---|
-|`About` | Brief introduction about me including my current status of employment |
-|`Chat` | AI assistant powered by Groq |
-|`Career` | Interactive timeline of my work experience |
-|`Metrics` | Key outcomes delivered across all of my projects |
-|`Approach` | Six-step engineering workflow reflecting how I think about building software |
-|`Skills` | Technical skills i've developed through the years |
+|`About` | Who I am, what I do now and how to reach me |
+|`Ask` | Answers questions about my work, and checks a pasted job description against my skills |
+|`Career` | My roles, the projects behind them and my education |
+|`Metrics` | Three results, with where each number comes from |
+|`Approach` | Six-step workflow reflecting how I think about building software |
+|`Skills` | Technical skills, with the ones from my current work marked |
 
 ---
 
@@ -23,12 +23,34 @@ A personal portfolio website, showcasing my work as an Application Security Engi
 
 | Layer | Technology |
 |---|---|
-| Framework | React 18 + TypeScript |
+| Framework | React 19 + TypeScript |
 | Build tool | Vite |
 | Styling | Tailwind CSS |
 | Icons | FontAwesome |
-| AI chatbot | Groq API via Cloudflare Worker proxy |
+| Fonts | JetBrains Mono and Atkinson Hyperlegible Next, self-hosted (SIL OFL) |
 | Deployment | GitHub Pages |
+
+---
+
+## Editing the content
+
+All text lives in `src/content`, so no component needs to change:
+
+| File | What it holds |
+|---|---|
+|`profile.ts` | Name, intro, status and links |
+|`career.ts` | Roles, projects, education, metrics and workflow steps |
+|`skills.ts` | Skills for the Skills section and the job description check |
+|`knowledge.ts` | The notes behind the `Ask` section |
+
+The `Ask` section runs in the browser. It matches a question to the notes and says so when none fits, so it needs no API key, server or AI model.
+
+```bash
+npm run dev    # local preview
+npm test       # checks the Ask section against its test questions (Node 22.18 or newer)
+npm run lint
+npm run build
+```
 
 ---
 
